@@ -1,0 +1,82 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environments
+venv/
+env/
+ENV/
+.venv/
+.env
+.ENV
+
+# IDE / editor
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+*.sublime-project
+*.sublime-workspace
+
+# Logs y archivos temporales
+logs/
+*.log
+logs/.gitkeep
+.JETBRAINS_IDE_PROJECT
+coverage.xml
+*.cover
+htmlcov/
+.tox/
+.nox/
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# FastAPI / tests
+tests/__pycache__/
+tests/*.pyc
+tests/*.pyo
+tests/*.pyd
+.pytest_cache/
+.coverage
+.coverage.*
+
+# Archivos de configuración sensibles
+*.env
+.env.local
+.env.development
+.env.production
+.env.test
+
+# Docker
+.dockerignore
+docker-compose.override.yml
+
+# Database
+.sqlite3
+.db
+*.db-journal
+
+# Artifacts de deployment
+.DS_Store
+*.tmp
+*.bak

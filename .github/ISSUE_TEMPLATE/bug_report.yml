@@ -1,0 +1,74 @@
+name: Bug report
+description: Report a reproducible bug
+title: "[BUG] "
+labels: ["bug", "backend", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reporting this bug. Complete the information so we can reproduce it quickly.
+  - type: input
+    id: summary
+    attributes:
+      label: Summary
+      description: What is failing in one sentence
+      placeholder: "Saving an annotation returns 500 error"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Clear numbered steps
+      placeholder: |
+        1. POST to /annotations with payload X
+        2. See response...
+        3. 500 error in server console
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result
+      placeholder: Annotation should be saved and respond 200 with annotation ID
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual result
+      placeholder: "Error 500 and traceback: KeyError: 'user_id' in main.py:123"
+    validations:
+      required: true
+  - type: dropdown
+    id: python_version
+    attributes:
+      label: Python version
+      options:
+        - "3.11"
+        - "3.12"
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: epic
+    attributes:
+      label: Related epic
+      placeholder: "E.g: 2.1, 5.2, or #123"
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs and stack trace
+      description: Paste the full error from console
+      render: shell
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Verifications
+      options:
+        - label: I confirmed the issue occurs on develop/main
+          required: true
+        - label: I checked if a similar issue already exists
+          required: true
+        - label: I ran `pytest` locally and it fails
+          required: false

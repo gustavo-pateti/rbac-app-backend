@@ -1,0 +1,54 @@
+name: Chore / CI / Docs
+description: Technical tasks, maintenance, pipelines or documentation
+title: "[CHORE] "
+labels: ["chore", "backend"]
+body:
+  - type: input
+    id: summary
+    attributes:
+      label: Summary
+      placeholder: "Update GitHub actions to v7 for Node 24 compatibility"
+    validations:
+      required: true
+  - type: dropdown
+    id: type
+    attributes:
+      label: Type
+      options:
+        - CI/CD workflow
+        - Dependencies
+        - Documentation
+        - Technical refactor
+        - Tooling
+    validations:
+      required: true
+  - type: textarea
+    id: changes
+    attributes:
+      label: Proposed changes
+      placeholder: |
+        - Update setup-python@v5 → v6
+        - Update cache@v4 → v5
+        - Validate tests pass
+    validations:
+      required: true
+  - type: textarea
+    id: done
+    attributes:
+      label: Definition of done
+      placeholder: |
+        - [ ] Changes implemented
+        - [ ] Workflow green on develop
+        - [ ] README updated if applicable
+        - [ ] Commit and PR created
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Verifications
+      options:
+        - label: No business logic changes
+          required: true
+        - label: CI/CD workflow validated locally
+          required: false

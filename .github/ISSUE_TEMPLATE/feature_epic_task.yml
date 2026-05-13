@@ -1,0 +1,76 @@
+name: Feature / Epic task
+description: New functionality or roadmap task
+title: "[FEAT] "
+labels: ["enhancement", "backend", "roadmap"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this format for new roadmap work (epics 1.x, 2.x, etc).
+  - type: input
+    id: epic
+    attributes:
+      label: Target epic
+      description: Roadmap reference
+      placeholder: "E.g: 2.1 Implement user registration and login"
+    validations:
+      required: true
+  - type: input
+    id: objective
+    attributes:
+      label: Objective
+      placeholder: "Implement POST /auth/register endpoint with validations"
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope
+      description: What is included and what is not
+      placeholder: |
+        Includes:
+        - POST /auth/register endpoint
+        - Email validation
+        - Password hashing with bcrypt
+        - JWT token in response
+
+        Excludes:
+        - Email confirmation flow
+        - OAuth integration
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      placeholder: |
+        - [ ] POST /auth/register validates unique email
+        - [ ] Password is hashed with bcrypt
+        - [ ] Test coverage >= 80%
+        - [ ] GitHub workflow passes
+    validations:
+      required: true
+  - type: dropdown
+    id: impact
+    attributes:
+      label: Impact
+      options:
+        - Low (utils, docs)
+        - Medium (internal feature)
+        - High (auth, DB schema)
+    validations:
+      required: true
+  - type: input
+    id: depends_on
+    attributes:
+      label: Depends on
+      placeholder: "E.g: #123, #124 (leave empty if none)"
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Verifications
+      options:
+        - label: Acceptance criteria are verifiable
+          required: true
+        - label: Dependencies with other tasks have been identified
+          required: false
